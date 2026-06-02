@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML - zaawansowany | Samouczek INF03</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-html-advanced">
+  <header class="page-header">
+    <div class="page-header-inner">
+      <a class="back-link" href="index.html">← Powrót do strony głównej</a>
+      <h1>HTML - zaawansowany</h1>
+      <p>Rozszerzone elementy HTML: obrazy, wideo, audio, iframe i wydajniejsze używanie mediów.</p>
+    </div>
+  </header>
+  <main class="page-content">
+    <section class="section">
+      <h2>Obrazy w HTML</h2>
+      <p><code>&lt;img&gt;</code> wstawia grafikę do dokumentu. Ten znacznik nie jest kontenerem, dlatego nie umieszcza się w nim innych elementów.</p>
+      <ul>
+        <li><code>src</code> — ścieżka albo adres pliku graficznego.</li>
+        <li><code>alt</code> — opis zastępczy dla czytników ekranu i sytuacji, gdy obraz się nie załaduje.</li>
+        <li><code>width</code> i <code>height</code> — wymiary obrazu.</li>
+        <li><code>loading="lazy"</code> — opóźnia ładowanie grafiki, dopóki nie będzie potrzebna na ekranie.</li>
+      </ul>
+      <pre class="example"><code>&lt;img src="plansza-html.webp" alt="Kolorowa plansza z elementami HTML" width="900" height="600" loading="lazy"&gt;</code></pre>
+      <div class="media-demo">
+        <img src="zdjecie.jpg" alt="Grafika użyta jako przykład wstawiania obrazu" width="800" height="533">
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Wideo</h2>
+      <p><code>&lt;video&gt;</code> pozwala dodać film bez dodatkowego JavaScriptu. Najczęściej używa się z nim takich atrybutów:</p>
+      <ul>
+        <li><code>controls</code> — wyświetla przyciski odtwarzacza.</li>
+        <li><code>width</code>, <code>height</code> — ustawiają rozmiar filmu.</li>
+        <li><code>autoplay</code> — próbuje uruchomić film automatycznie, zwykle razem z <code>muted</code>.</li>
+        <li><code>loop</code> — odtwarza materiał w pętli.</li>
+        <li><code>muted</code> — wycisza dźwięk.</li>
+      </ul>
+      <pre class="example"><code>&lt;video controls width="720" poster="miniatura-lekcji.jpg"&gt;
+  &lt;source src="lekcja-html.mp4" type="video/mp4"&gt;
+  &lt;source src="lekcja-html.webm" type="video/webm"&gt;
+  Twoja przeglądarka nie obsługuje wideo.
+&lt;/video&gt;</code></pre>
+      <p><code>poster</code> ustawia grafikę widoczną przed rozpoczęciem odtwarzania.</p>
+      <div class="media-demo">
+        <video controls width="720" poster="">
+          <source src="Męscy i Wściekli - 4Ec ZSŁ Kraków 2018.mp4" type="video/mp4">
+          Twoja przeglądarka nie obsługuje wideo.
+        </video>
+      </div>
+
+    </section>
+
+    
+    <section class="section">
+      <h2>Audio</h2>
+      <p><code>&lt;audio&gt;</code> działa podobnie do <code>&lt;video&gt;</code>, ale jest przeznaczony wyłącznie do dźwięku.</p>
+      <pre class="example"><code>&lt;audio controls&gt;
+  &lt;source src="notatka-audio.mp3" type="audio/mpeg"&gt;
+  &lt;source src="notatka-audio.ogg" type="audio/ogg"&gt;
+  Twoja przeglądarka nie obsługuje audio.
+&lt;/audio&gt;</code></pre>
+      <div class="media-demo">
+        <audio controls>
+          <source src="Riton x Nightcrawlers - Friday ft. Mufasa & Hypeman.mp3" type="audio/mpeg">
+          Twoja przeglądarka nie obsługuje audio.
+        </audio>
+      </div>
+      <p>Taki odtwarzacz nadaje się do muzyki, podcastów, nagrań głosowych albo efektów dźwiękowych.</p>
+    </section>
+
+    <section class="section">
+      <h2>Osadzone treści i iframe</h2>
+      <p><code>&lt;iframe&gt;</code> wstawia w stronę zewnętrzną zawartość, np. mapę, film albo inną miniaplikację.</p>
+      <pre class="example"><code>&lt;iframe src="mapa.html" width="560" height="315" title="Mapa dojazdu do szkoły" allowfullscreen&gt;&lt;/iframe&gt;</code></pre>
+      <div class="media-demo">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2562.1292690543532!2d19.919610877110767!3d50.04640967151783!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47165b7a5a0e622b%3A0xd5d25c4b488e7d88!2sTechnikum%20%C5%81%C4%85czno%C5%9Bci%20nr%2014%20w%20Krakowie!5e0!3m2!1spl!2spl!4v1780397099137!5m2!1spl!2spl" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+    <section class="section">
+      <h2>Wydajność i optymalizacja</h2>
+      <ul>
+        <li>Wybieraj lżejsze formaty, np. WebP dla obrazów oraz MP4 albo WEBM dla filmów.</li>
+        <li>Dodawaj <code>loading="lazy"</code> do obrazów znajdujących się niżej na stronie.</li>
+        <li>Podawaj kilka formatów wideo, żeby materiał działał w różnych przeglądarkach.</li>
+        <li>Dla telefonów warto przygotować mniejsze pliki, bo szybciej się ładują.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>Samouczek HTML | Egzamin INF.03 | Karol Zając | 2IA2</p>
+  </footer>
+</body>
+</html>

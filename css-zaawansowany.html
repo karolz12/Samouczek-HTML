@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS - Zaawansowane | Samouczek INF03</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-css-advanced">
+  <header class="page-header">
+    <div class="page-header-inner">
+      <a class="back-link" href="index.html">← Powrót do strony głównej</a>
+      <h1>CSS — Zaawansowane</h1>
+      <p>Rozszerzone możliwości CSS: zmienne, gradienty, przejścia i animacje pokazane na krótkich przykładach.</p>
+    </div>
+  </header>
+  <main class="page-content">
+    <section class="section">
+      <h2>Zmienne i kontekst</h2>
+      <p>Zmienne CSS pozwalają zapisać jedną wartość pod nazwą i potem korzystać z niej w wielu regułach. Dzięki temu zmianę koloru, odstępu albo innej stałej wykonuje się w jednym miejscu.</p>
+      <pre class="example"><code>:root {
+  --main-blue: #075fc5;
+  --paper: #ffffff;
+  --ink: #00143f;
+}
+
+.lesson-button {
+  background: var(--main-blue);
+  color: var(--paper);
+}
+
+.page-header {
+  background: linear-gradient(180deg, var(--main-blue) 0%, #8fc6ff 100%);
+}</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Gradienty</h2>
+      <p>Gradient jest płynnym przejściem między barwami. Najczęściej używa się go jako tła nagłówków, przycisków, kart albo większych sekcji strony.</p>
+      <p>Najczęściej spotkasz:</p>
+      <ul>
+        <li><strong>linear-gradient</strong> — kolor zmienia się po linii, np. od lewej do prawej.</li>
+        <li><strong>radial-gradient</strong> — przejście rozchodzi się od wybranego punktu na zewnątrz.</li>
+        <li><strong>conic-gradient</strong> — barwy układają się dookoła środka, jak wycinek koła.</li>
+      </ul>
+      <p>W zapisie określasz kierunek lub punkt startu, kolory i miejsca zatrzymania. Możesz też mieszać zwykłe kolory z wartościami przezroczystymi.</p>
+      <pre class="example"><code>background: linear-gradient(90deg, #075fc5 0%, rgba(95,168,255,0.85) 55%, #00143f 100%);
+
+background: radial-gradient(circle at top right, #5fa8ff 0%, #ffffff 72%);
+
+background: conic-gradient(from 90deg, #00143f, #075fc5, #b9dcff);</code></pre>
+      <p>Gradient sprawdza się wtedy, gdy jednolite tło byłoby zbyt płaskie, ale nadal chcesz zachować prosty wygląd elementu.</p>
+      <p>Przykładowe użycie:</p>
+      <pre class="example"><code>.lesson-hero {
+  padding: 2.8rem;
+  color: white;
+  background: linear-gradient(135deg, #00143f 0%, #075fc5 55%, #5fa8ff 100%);
+}
+
+.info-gradient {
+  padding: 1.4rem;
+  border-radius: 10px;
+  background: radial-gradient(circle at bottom right, rgba(255,255,255,0.4), rgba(255,255,255,0) 62%);
+  box-shadow: 0 16px 32px rgba(0,20,63,0.14);
+}
+
+.info-gradient h3 {
+  margin-top: 0;
+}
+</code></pre>
+      <div class="demo-panel">
+        <div class="demo-hero">
+          <h2>Warstwa hero</h2>
+          <p>Liniowe przejście kolorów od razu wyróżnia nagłówek strony.</p>
+        </div>
+        <div class="demo-card">
+          <h3>Karta z efektem</h3>
+          <p>Delikatny gradient i cień pomagają oddzielić element od tła.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Animacje i przejścia</h2>
+      <p>Przejścia i animacje odpowiadają za płynne zmiany wyglądu elementów. <code>transition</code> reaguje na zmianę stanu, a <code>@keyframes</code> opisuje całą sekwencję ruchu lub zmiany stylu.</p>
+      <h3>Przejścia</h3>
+      <pre class="example"><code>.nav-link {
+  transition: color 0.25s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #075fc5;
+  border-color: #5fa8ff;
+}</code></pre>
+      <p>Taki zapis przydaje się przy stanach <code>hover</code> i <code>focus</code>, bo zmiana nie pojawia się nagle, tylko płynnie.</p>
+      <h3>Animacje</h3>
+      <p>Animacja nadaje się do zmian rozłożonych w czasie, np. przesunięcia, zanikania albo pulsowania elementu.</p>
+      <ul>
+        <li><code>animation-name</code> — wskazuje nazwę przygotowanego zestawu klatek.</li>
+        <li><code>animation-duration</code> — ustala, ile trwa jeden przebieg.</li>
+        <li><code>animation-timing-function</code> — określa tempo ruchu, np. <code>ease</code>, <code>linear</code>, <code>ease-in-out</code>.</li>
+        <li><code>animation-delay</code> — przesuwa start animacji w czasie.</li>
+        <li><code>animation-iteration-count</code> — podaje liczbę powtórzeń albo <code>infinite</code>.</li>
+        <li><code>animation-direction</code> — pozwala odtwarzać animację normalnie, od końca lub naprzemiennie.</li>
+        <li><code>animation-fill-mode</code> — decyduje, jaki styl zostanie przed startem lub po zakończeniu.</li>
+      </ul>
+      <pre class="example"><code>@keyframes fade-slide {
+  0% { transform: translateX(-12px); opacity: 0; }
+  60% { transform: translateX(2px); opacity: 1; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.message {
+  animation: fade-slide 0.8s ease-out both;
+}
+
+.status-dot {
+  animation: pulse 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { box-shadow: 0 0 0 rgba(7,95,197,0.18); }
+  to { box-shadow: 0 0 24px rgba(7,95,197,0.28); }
+}
+</code></pre>
+      <p>Animację można przypisać do dowolnego elementu. Warto jednak używać jej oszczędnie, bo zbyt dużo ruchu utrudnia czytanie strony.</p>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>Samouczek HTML | Egzamin INF.03 | Karol Zając | 2IA2</p>
+  </footer>
+</body>
+</html>

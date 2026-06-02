@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML - podstawy | Samouczek INF03</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-html-basics">
+  <header class="page-header">
+    <div class="page-header-inner">
+      <a class="back-link" href="index.html">← Powrót do strony głównej</a>
+      <h1>HTML - podstawy</h1>
+      <p>Najważniejsze informacje o szkielecie dokumentu, semantyce i podstawowych elementach strony.</p>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="section">
+      <h2>Podstawowa struktura dokumentu</h2>
+      <p>Poprawny plik HTML zaczyna się od deklaracji typu dokumentu, a dalej ma stały układ z częścią techniczną i widoczną treścią:</p>
+      <pre class="example"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="pl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Plan nauki&lt;/title&gt;
+    &lt;link rel="stylesheet" href="arkusz.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    ...
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p><strong>&lt;!DOCTYPE html&gt;</strong> informuje przeglądarkę, że dokument korzysta ze standardu HTML5. <strong>&lt;html lang="pl"&gt;</strong> wskazuje język strony, co pomaga czytnikom ekranu, tłumaczeniom i wyszukiwarkom.</p>
+    </section>
+
+    <section class="section">
+      <h2>Co robią elementy &lt;head&gt; i &lt;body&gt;?</h2>
+      <ul>
+        <li><strong>&lt;head&gt;</strong> — miejsce na ustawienia dokumentu, np. kodowanie, tytuł, arkusze stylów, skrypty i dane dla wyszukiwarek.</li>
+        <li><strong>&lt;meta charset="UTF-8"&gt;</strong> — ustawia kodowanie znaków, żeby polskie litery wyświetlały się prawidłowo.</li>
+        <li><strong>&lt;meta name="viewport" ...&gt;</strong> — dopasowuje skalowanie strony do telefonów i innych małych ekranów.</li>
+        <li><strong>&lt;title&gt;</strong> — tekst widoczny na karcie przeglądarki.</li>
+        <li><strong>&lt;link rel="stylesheet" href="style.css"&gt;</strong> — dołącza zewnętrzny plik ze stylami CSS.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Najważniejsze znaczniki blokowe i inline</h2>
+      <p>Elementy HTML najprościej podzielić na dwie grupy:</p>
+      <ul>
+        <li><strong>blokowe</strong> — zaczynają się od nowej linii i zwykle wypełniają szerokość rodzica, np. <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;section&gt;</code>.</li>
+        <li><strong>inline</strong> — mieszczą się w bieżącej linii tekstu i zajmują tylko tyle miejsca, ile potrzebują, np. <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;img&gt;</code>.</li>
+      </ul>
+      <p>Przykład:</p>
+      <pre class="example"><code>&lt;p&gt;To jest notatka z &lt;strong&gt;kluczową&lt;/strong&gt; informacją i &lt;a href="#"&gt;odnośnikiem&lt;/a&gt;.&lt;/p&gt;</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Podstawowe znaczniki tekstowe</h2>
+      <ul>
+        <li><code>&lt;h1&gt;...&lt;/h1&gt; ... &lt;h6&gt;...&lt;/h6&gt;</code> — nagłówki ustawiające kolejność ważności treści.</li>
+        <li><code>&lt;p&gt;...&lt;/p&gt;</code> — zwykły akapit tekstu.</li>
+        <li><code>&lt;strong&gt;...&lt;/strong&gt;</code> — oznacza fragment szczególnie ważny, więc ma znaczenie semantyczne.</li>
+        <li><code>&lt;em&gt;...&lt;/em&gt;</code> — zaznacza nacisk w wypowiedzi, często inaczej interpretowany przez czytniki.</li>
+        <li><code>&lt;b&gt;...&lt;/b&gt;</code> — daje pogrubienie bez dodatkowego znaczenia.</li>
+        <li><code>&lt;i&gt;...&lt;/i&gt;</code> — zapis kursywą, np. dla nazw, cytowanych słów albo stylu wizualnego.</li>
+        <li><code>&lt;mark&gt;...&lt;/mark&gt;</code> — podświetla fragment, np. znaleziony wynik.</li>
+        <li><code>&lt;small&gt;...&lt;/small&gt;</code> — tworzy tekst poboczny zapisany mniejszym rozmiarem.</li>
+        <li><code>&lt;br&gt;</code> — wymusza przejście do nowej linii i nie ma znacznika zamykającego.</li>
+        <li><code>&lt;hr&gt;</code> — wstawia poziome oddzielenie między fragmentami treści.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Listy i elementy list</h2>
+      <p>Listy trzeba budować w odpowiedniej strukturze. Pojedynczy element <code>&lt;li&gt;</code> powinien znajdować się wewnątrz <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code> albo <code>&lt;menu&gt;</code>.</p>
+      <ul>
+        <li><code>&lt;ul&gt;</code> — lista bez numeracji, dobra dla pozycji bez ustalonego porządku.</li>
+        <li><code>&lt;ol&gt;</code> — lista numerowana, przydatna przy krokach i kolejnych etapach.</li>
+        <li><code>&lt;li&gt;</code> — pojedyncza pozycja listy.</li>
+        <li><code>&lt;dl&gt;</code> — lista opisowa z terminem <code>&lt;dt&gt;</code> i jego wyjaśnieniem <code>&lt;dd&gt;</code>.</li>
+      </ul>
+      <pre class="example"><code>&lt;ul&gt;
+  &lt;li&gt;Pierwszy temat&lt;/li&gt;
+  &lt;li&gt;Drugi temat&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;Otwórz edytor&lt;/li&gt;
+  &lt;li&gt;Zapisz plik HTML&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;dl&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Język stylów opisujący wygląd strony&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Linki i nawigacja</h2>
+      <p><code>&lt;a&gt;</code> służy do tworzenia linków. Może przenosić na inną stronę, do konkretnego miejsca w dokumencie albo uruchamiać pobieranie pliku.</p>
+      <ul>
+        <li><code>href</code> — adres, pod który prowadzi link.</li>
+        <li><code>target="_blank"</code> — otwiera odnośnik w nowej karcie.</li>
+        <li><code>rel="noopener noreferrer"</code> — poprawia bezpieczeństwo przy linkach otwieranych osobno.</li>
+        <li><code>download</code> — podpowiada przeglądarce, że plik ma zostać pobrany.</li>
+      </ul>
+      <pre class="example"><code>&lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer"&gt;Sprawdź dokumentację&lt;/a&gt;</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Obrazy i multimedia</h2>
+      <p><code>&lt;img&gt;</code> wstawia obraz i nie przechowuje innych elementów w środku. Atrybut <code>alt</code> opisuje grafikę osobom korzystającym z czytników ekranu oraz pomaga, gdy obraz się nie załaduje.</p>
+      <pre class="example"><code>&lt;img src="notatki.jpg" alt="Zeszyt z notatkami na biurku" width="640" height="420"&gt;</code></pre>
+      <p>Dla grafiki czysto dekoracyjnej zostawia się pusty opis: <code>alt=""</code>.</p>
+    </section>
+
+    <section class="section">
+      <h2>Semantyka układu</h2>
+      <p>Semantyczne elementy mówią, jaką rolę pełni dany fragment strony:</p>
+      <ul>
+        <li><code>&lt;header&gt;</code> — nagłówek całej strony albo konkretnej sekcji.</li>
+        <li><code>&lt;nav&gt;</code> — obszar z linkami nawigacyjnymi.</li>
+        <li><code>&lt;main&gt;</code> — główna zawartość dokumentu.</li>
+        <li><code>&lt;article&gt;</code> — niezależny fragment treści, np. wpis lub artykuł.</li>
+        <li><code>&lt;section&gt;</code> — logicznie wydzielona część materiału.</li>
+        <li><code>&lt;footer&gt;</code> — stopka strony albo sekcji.</li>
+      </ul>
+      <p>Dobra semantyka ułatwia czytanie kodu, poprawia dostępność i pomaga wyszukiwarkom rozpoznać strukturę strony.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Samouczek HTML | Egzamin INF.03 | Karol Zając | 2IA2</p>
+  </footer>
+</body>
+</html>

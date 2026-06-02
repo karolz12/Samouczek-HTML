@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formularze | Samouczek INF03</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-forms">
+  <header class="page-header">
+    <div class="page-header-inner">
+      <a class="back-link" href="index.html">← Powrót do strony głównej</a>
+      <h1>Formularze</h1>
+      <p>Najważniejsze elementy formularzy: pola, etykiety, wysyłanie danych, walidacja i wygoda użytkownika.</p>
+    </div>
+  </header>
+  <main class="page-content">
+    <section class="section">
+      <h2>Dlaczego formularze są ważne?</h2>
+      <p>Formularz jest miejscem, w którym użytkownik wpisuje lub wybiera dane. Dzięki niemu można się zalogować, wysłać wiadomość, zapisać do newslettera albo wypełnić ankietę.</p>
+    </section>
+
+    <section class="section">
+      <h2>Element <code>&lt;form&gt;</code></h2>
+      <p><code>&lt;form&gt;</code> obejmuje wszystkie pola, kontrolki i przyciski należące do jednego formularza.</p>
+      <ul>
+        <li><code>action="adres"</code> — wskazuje miejsce, do którego formularz wysyła dane.</li>
+        <li><code>method="get"</code> — dopisuje dane do adresu URL.</li>
+        <li><code>method="post"</code> — przekazuje dane w treści żądania.</li>
+        <li><code>novalidate</code> — pomija wbudowane sprawdzanie formularza przez przeglądarkę.</li>
+      </ul>
+      <pre class="example"><code>&lt;form action="/rejestracja" method="post"&gt;
+  &lt;!-- pola formularza --&gt;
+&lt;/form&gt;</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Etykiety i dostępność</h2>
+      <p><code>&lt;label&gt;</code> nadaje polu opis i sprawia, że formularz jest wygodniejszy także dla osób używających klawiatury lub czytnika ekranu. Etykietę można połączyć z polem przez <code>for</code> albo przez objęcie kontrolki.</p>
+      <pre class="example"><code>&lt;label for="school-email"&gt;Adres szkolny&lt;/label&gt;
+&lt;input id="school-email" name="school-email" type="email" required&gt;</code></pre>
+      <pre class="example"><code>&lt;label&gt;Klasa:
+  &lt;input type="text" name="class-name" required&gt;
+&lt;/label&gt;</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Najważniejsze typy <code>&lt;input&gt;</code></h2>
+      <ul>
+        <li><code>text</code> — podstawowe pole do wpisania tekstu.</li>
+        <li><code>email</code> — sprawdza, czy wpis przypomina adres e-mail.</li>
+        <li><code>password</code> — zasłania wpisywane znaki.</li>
+        <li><code>number</code> — przyjmuje liczby i może mieć limity <code>min</code>, <code>max</code>, <code>step</code>.</li>
+        <li><code>range</code> — suwak liczbowy z podobnymi ograniczeniami.</li>
+        <li><code>date</code>, <code>time</code>, <code>datetime-local</code> — pola do wyboru daty lub czasu.</li>
+        <li><code>checkbox</code> — pozwala zaznaczyć więcej niż jedną opcję.</li>
+        <li><code>radio</code> — pozwala wybrać jedną odpowiedź z grupy.</li>
+        <li><code>file</code> — służy do dodania pliku.</li>
+        <li><code>color</code> — otwiera wybór koloru.</li>
+      </ul>
+      <pre class="example"><code>&lt;label&gt;Kontakt: &lt;input type="email" name="contact" required&gt;&lt;/label&gt;
+&lt;label&gt;Liczba godzin: &lt;input type="number" name="hours" min="1" max="40" step="1"&gt;&lt;/label&gt;
+&lt;label&gt;Kolor notatki: &lt;input type="color" name="note-color" value="#0a5fc7"&gt;&lt;/label&gt;</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Dodatkowe pola i kontrolki</h2>
+      <p>Poza samym <code>&lt;input&gt;</code> HTML daje też elementy wygodne przy dłuższych danych i grupowaniu pól.</p>
+      <ul>
+        <li><code>&lt;textarea&gt;</code> — większe pole na dłuższy tekst.</li>
+        <li><code>&lt;select&gt;</code> — lista rozwijana z opcjami zapisanymi w <code>&lt;option&gt;</code>.</li>
+        <li><code>&lt;datalist&gt;</code> — podpowiedzi pasujące do wpisywanego tekstu.</li>
+        <li><code>&lt;fieldset&gt;</code> i <code>&lt;legend&gt;</code> — łączą powiązane pola w jedną grupę.</li>
+        <li><code>&lt;button&gt;</code> — przycisk wysyłający, czyszczący albo wykonujący własną akcję.</li>
+      </ul>
+      <pre class="example"><code>&lt;fieldset&gt;
+  &lt;legend&gt;Dane zgłoszenia&lt;/legend&gt;
+  &lt;label&gt;Temat: &lt;input type="text" name="topic" required&gt;&lt;/label&gt;
+  &lt;label&gt;Opis: &lt;textarea name="description" rows="4"&gt;&lt;/textarea&gt;&lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;label&gt;Miasto: &lt;select name="city"&gt;
+  &lt;option value="krk"&gt;Kraków&lt;/option&gt;
+  &lt;option value="waw"&gt;Warszawa&lt;/option&gt;
+&lt;/select&gt;&lt;/label&gt;</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Walidacja w HTML</h2>
+      <p>Przeglądarka potrafi sprawdzić część danych jeszcze przed wysłaniem formularza. To pomoc dla użytkownika, ale nie zastępuje kontroli po stronie serwera.</p>
+      <ul>
+        <li><code>required</code> — wymaga uzupełnienia pola.</li>
+        <li><code>pattern="..."</code> — sprawdza wpis według wyrażenia regularnego.</li>
+        <li><code>min</code>, <code>max</code>, <code>step</code> — ograniczają wartości liczbowe lub daty.</li>
+        <li><code>maxlength</code> — ustawia maksymalną długość tekstu.</li>
+        <li><code>type="email"</code> — kontroluje podstawowy format adresu e-mail.</li>
+      </ul>
+      <pre class="example"><code>&lt;label&gt;Kod ucznia: &lt;input type="text" name="student-code" pattern="[A-Z]{2}\d{3}" title="2 litery i 3 cyfry" required&gt;&lt;/label&gt;
+&lt;label&gt;Hasło konta: &lt;input type="password" name="account-password" minlength="10" required&gt;&lt;/label&gt;</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Grupy opcji i pola wyboru</h2>
+      <p>Checkbox nadaje się do kilku niezależnych wyborów, a radio do jednej odpowiedzi z zestawu.</p>
+      <pre class="example"><code>&lt;fieldset&gt;
+  &lt;legend&gt;Wybrane zajęcia&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="course" value="html"&gt; HTML&lt;/label&gt;
+  &lt;label&gt;&lt;input type="checkbox" name="course" value="css"&gt; CSS&lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;fieldset&gt;
+  &lt;legend&gt;Tryb nauki&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="mode" value="school"&gt; W szkole&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="mode" value="home"&gt; W domu&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Atrybuty ułatwiające wpisywanie</h2>
+      <ul>
+        <li><code>placeholder</code> — podpowiedź widoczna w pustym polu.</li>
+        <li><code>autocomplete</code> — pozwala przeglądarce sugerować zapisane dane.</li>
+        <li><code>readonly</code> — blokuje edycję, ale nadal pokazuje wartość.</li>
+        <li><code>disabled</code> — wyłącza pole z użycia.</li>
+        <li><code>multiple</code> — umożliwia wybór kilku plików albo kilku opcji.</li>
+      </ul>
+      <pre class="example"><code>&lt;input type="text" name="lesson-search" placeholder="Wpisz temat..." autocomplete="on"&gt;
+&lt;input type="file" name="attachments" multiple accept=".pdf,image/*"&gt;</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Przyciski i wysyłanie</h2>
+      <p><code>submit</code> wysyła formularz, a <code>reset</code> przywraca pola do stanu początkowego.</p>
+      <pre class="example"><code>&lt;button type="submit"&gt;Zapisz zgłoszenie&lt;/button&gt;
+&lt;button type="reset"&gt;Usuń wpisane dane&lt;/button&gt;</code></pre>
+      <p><code>&lt;button type="button"&gt;</code> nie wysyła danych sam z siebie, więc używa się go zwykle przy skryptach.</p>
+    </section>
+
+    <section class="section">
+      <h2>Bezpieczeństwo i dobre praktyki</h2>
+      <ul>
+        <li>Dla danych wrażliwych wybieraj <code>method="post"</code>.</li>
+        <li>Sprawdzaj dane na serwerze, bo walidacja HTML jest tylko pomocą.</li>
+        <li>Pisz krótkie, zrozumiałe etykiety i komunikaty błędów.</li>
+        <li>Łącz etykiety z polami, żeby formularz był dostępny.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>Samouczek HTML | Egzamin INF.03 | Karol Zając | 2IA2</p>
+  </footer>
+</body>
+</html>

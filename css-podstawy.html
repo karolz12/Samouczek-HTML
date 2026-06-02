@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS - podstawy | Samouczek INF03</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-css-basics">
+  <header class="page-header">
+    <div class="page-header-inner">
+      <a class="back-link" href="index.html">← Powrót do strony głównej</a>
+      <h1>CSS - podstawy</h1>
+      <p>Podstawowe zasady pisania CSS: selektory, pudełka, kolory, układy i dopasowanie strony do ekranu.</p>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="section">
+      <h2>Składnia CSS</h2>
+      <p>Styl w CSS zapisuje się jako selektor oraz zestaw deklaracji zamkniętych w nawiasach klamrowych:</p>
+      <pre class="example"><code>selektor {
+  właściwość: wartość;
+  inna-właściwość: inna-wartość;
+}</code></pre>
+      <p>Przykład:</p>
+      <pre class="example"><code>article {
+  color: #071d49;
+  margin: 1rem 0;
+}</code></pre>
+      <p>Selektor wskazuje elementy z HTML, a deklaracje określają, jak mają wyglądać.</p>
+    </section>
+
+    <section class="section">
+      <h2>Selektory</h2>
+      <p>Selektory decydują, które elementy otrzymają konkretne reguły wyglądu.</p>
+      <ul>
+        <li><strong>element</strong> — np. <code>h1</code>, <code>p</code>, czyli wszystkie takie znaczniki w dokumencie.</li>
+        <li><strong>klasa</strong> — <code>.box</code> trafia w elementy oznaczone <code>class="box"</code>.</li>
+        <li><strong>identyfikator</strong> — <code>#menu</code> odnosi się do jednego elementu o unikalnym id.</li>
+        <li><strong>grupowy</strong> — <code>h1, h2, h3</code> pozwala nadać te same style kilku selektorom.</li>
+        <li><strong>potomny</strong> — <code>.nav a</code> wybiera linki znajdujące się w elemencie klasy <code>nav</code>.</li>
+        <li><strong>pseudoklasa</strong> — <code>a:hover</code> reaguje na stan elementu, np. najechanie kursorem.</li>
+      </ul>
+      <pre class="example"><code>article {
+  color: #071d49;
+}
+
+.note {
+  background: #f3f8ff;
+  padding: 18px;
+}
+
+#topbar {
+  border-bottom: 2px solid #5fa8ff;
+}
+
+a:hover {
+  color: #075fc5;
+}</code></pre>
+      <p>Największą siłę ma identyfikator, potem klasa, a najniżej zwykły element. Najwygodniej stylować stronę klasami, a pseudoklasy zostawić do stanów interaktywnych.</p>
+    </section>
+
+    <section class="section">
+      <h2>Model pudełka (box model)</h2>
+      <p>Każdy element na stronie można traktować jak pudełko złożone z kilku części:</p>
+      <ul>
+        <li><strong>content</strong> — właściwa zawartość elementu</li>
+        <li><strong>padding</strong> — przestrzeń między zawartością a obramowaniem</li>
+        <li><strong>border</strong> — linia lub ramka dookoła elementu</li>
+        <li><strong>margin</strong> — zewnętrzny odstęp od innych elementów</li>
+      </ul>
+      <pre class="example"><code>section {
+  width: 260px;
+  padding: 18px;
+  border: 2px solid #0a5fc7;
+  margin: 24px;
+}</code></pre>
+      <p>Na schemacie widać warstwy modelu pudełka:</p>
+      <figure>
+        <img src="boxmodel.png" alt="Schemat modelu pudełka CSS z content, padding, border i margin" class="example-image">
+        <figcaption>Box model CSS: content, padding, border, margin.</figcaption>
+      </figure>
+      <p>Domyślnie podana szerokość nie liczy paddingu i obramowania. Żeby rozmiary były prostsze do przewidzenia, stosuje się:</p>
+      <pre class="example"><code>* {
+  box-sizing: border-box;
+}</code></pre>
+      <p>Po takim ustawieniu szerokość i wysokość obejmują także padding oraz border, więc układ łatwiej kontrolować.</p>
+    </section>
+
+    <section class="section">
+      <h2>Właściwości ramki</h2>
+      <p>Ramkę można ustawić jedną właściwością albo osobno dla każdej strony elementu.</p>
+      <pre class="example"><code>.notice {
+  border-bottom: 2px solid #071d49;
+  border-top: 2px dashed #5fa8ff;
+  border-left: 5px double #0a5fc7;
+  border-radius: 10px;
+}
+
+.tag {
+  border: 2px solid #075fc5;
+  padding: 8px 12px;
+}
+
+.panel {
+  border: 1px solid #b9dcff;
+  box-shadow: 0 12px 24px rgba(7, 29, 73, 0.08);
+}</code></pre>
+      <p>Zapis <code>border-bottom: grubość styl kolor;</code> tworzy obramowanie tylko przy dolnej krawędzi. Styl linii może być np. <code>solid</code>, <code>dashed</code>, <code>dotted</code>, <code>double</code> albo <code>groove</code>.</p>
+    </section>
+
+    <section class="section">
+      <h2>Kolory</h2>
+      <p>W CSS kolor da się zapisać na kilka sposobów:</p>
+      <ul>
+        <li><code>#RRGGBB</code> — klasyczny zapis szesnastkowy</li>
+        <li><code>rgb(255, 0, 0)</code> — podanie wartości czerwonego, zielonego i niebieskiego kanału</li>
+        <li><code>rgba(255, 0, 0, 0.5)</code> — RGB rozszerzone o przezroczystość</li>
+        <li><code>hsl(200, 100%, 50%)</code> — barwa, nasycenie i jasność</li>
+      </ul>
+      <p>Przykład tła i koloru tekstu:</p>
+      <pre class="example"><code>.lesson {
+  background: #ffffff;
+  color: #00143f;
+}
+
+.important {
+  background: hsl(208, 100%, 93%);
+  color: #06346f;
+}</code></pre>
+<p>Przykładowe pole wyboru koloru pokazuje, jak taki kolor można potem odczytać i zapisać w różnych formatach.</p>
+<input type="color">
+    </section>
+
+    <section class="section">
+      <h2>Display</h2>
+      <p><code>display</code> ustala, w jaki sposób element bierze udział w układzie strony.</p>
+      <ul>
+        <li><code>display: block;</code> — element przechodzi do nowego wiersza i zajmuje dostępną szerokość.</li>
+        <li><code>display: inline;</code> — element zostaje w linii tekstu i ma tylko potrzebny rozmiar.</li>
+        <li><code>display: inline-block;</code> — wygląda jak element liniowy, ale można nadać mu wymiary.</li>
+        <li><code>display: none;</code> — usuwa element z widocznego układu.</li>
+        <li><code>display: flex;</code> — uruchamia Flexbox dla elementów wewnątrz kontenera.</li>
+      </ul>
+      <pre class="example"><code>.menu a {
+  display: inline-block;
+  padding: 12px 16px;
+  text-decoration: none;
+}
+
+.banner {
+  display: block;
+  width: 100%;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Flexbox</h2>
+      <p>Flexbox najlepiej sprawdza się przy układach w jednej osi: poziomej albo pionowej. Ułatwia centrowanie, układanie przycisków, pasków narzędzi i grup kart.</p>
+      <p>Najważniejsze właściwości:</p>
+      <ul>
+        <li><strong>display: flex;</strong> — zamienia rodzica w kontener flex.</li>
+        <li><strong>flex-direction</strong> — wybiera kierunek: <code>row</code>, <code>column</code>, <code>row-reverse</code>, <code>column-reverse</code>.</li>
+        <li><strong>justify-content</strong> — rozmieszcza dzieci wzdłuż osi głównej.</li>
+        <li><strong>align-items</strong> — wyrównuje elementy na osi poprzecznej.</li>
+        <li><strong>flex-wrap</strong> — pozwala przenosić elementy do kolejnych wierszy.</li>
+        <li><strong>flex</strong> — określa wzrost, kurczenie i bazowy rozmiar elementu (<code>flex: 1 1 200px</code>).</li>
+      </ul>
+      <pre class="example"><code>.action-line {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tool {
+  flex: 1 1 180px;
+}
+
+.center-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lesson-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}</code></pre>
+      <p><code>flex: 1 1 150px</code> oznacza, że element może rosnąć, może się zmniejszać i startuje od bazowego rozmiaru <code>150px</code>.</p>
+      <p>Flexbox wybieraj wtedy, gdy układasz rzeczy w rzędzie albo kolumnie, np. nagłówki, stopki, zestawy przycisków albo karty.</p>
+      <figure>
+        <img src="Flex.jpg" alt="Diagram działania Flexbox" class="example-image">
+        <figcaption>Diagram Flexbox pokazujący kontener i elementy wewnątrz.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section">
+      <h2>Box model i skróty</h2>
+      <p>Niektóre właściwości CSS można skrócić do jednej linijki:</p>
+      <pre class="example"><code>.summary {
+  margin: 1.2rem 0.6rem;
+  padding: 18px 26px;
+  border: 1px solid #b9dcff;
+}
+
+.chip {
+  padding: 10px 14px;
+  border: 1px solid #7bb8ff;
+  border-radius: 8px;
+}</code></pre>
+      <p>Skrót <code>margin: top right bottom left;</code> czyta się zgodnie z ruchem wskazówek zegara. Przy trzech wartościach środkowa odpowiada za lewą i prawą stronę.</p>
+    </section>
+
+    <section class="section">
+      <h2>Kaskada i specyficzność</h2>
+      <p>O tym, który styl wygra, decyduje kaskada, specyficzność i kolejność zapisania reguł. Gdy kilka deklaracji dotyczy tego samego elementu, przeglądarka wybiera najmocniejszą.</p>
+      <ul>
+        <li>Element: <code>p</code> — najniższa waga.</li>
+        <li>Klasa: <code>.menu</code> — mocniejsza od elementu.</li>
+        <li>ID: <code>#header</code> — jeszcze bardziej szczegółowy selektor.</li>
+        <li>Inline style: <code>style="..."</code> — zwykle ma największy priorytet.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Responsywność</h2>
+      <p>Responsywność oznacza dopasowanie strony do różnych rozmiarów ekranu. Do takich zmian najczęściej używa się media queries.</p>
+      <pre class="example"><code>@media (max-width: 700px) {
+  .lesson-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .lesson-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}</code></pre>
+      <p><code>max-width</code> działa do podanej szerokości włącznie, a <code>min-width</code> od wskazanej szerokości w górę.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Samouczek HTML | Egzamin INF.03 | Karol Zając | 2IA2</p>
+  </footer>
+</body>
+</html>

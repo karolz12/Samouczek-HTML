@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wszystkie znaczniki HTML | Samouczek INF03</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-tags">
+  <header class="page-header">
+    <div class="page-header-inner">
+      <a class="back-link" href="index.html">← Powrót do strony głównej</a>
+      <h1>Lista znaczników HTML</h1>
+      <p>Zebrane znaczniki HTML z krótkim opisem, przykładowymi atrybutami i wskazaniem, kiedy ich używać.</p>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="section">
+      <h2>Spis treści</h2>
+      <ul class="toc">
+        <li><a href="#structure">Struktura dokumentu</a></li>
+        <li><a href="#list-of-tags">Lista wybranych znaczników</a></li>
+        <li><a href="#global">Atrybuty globalne</a></li>
+      </ul>
+    </section>
+
+    <section id="structure" class="section">
+      <h2>Struktura dokumentu</h2>
+      <p>Najprostszy dokument HTML opiera się na kilku elementach tworzących jego szkielet:</p>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="pl"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Notatki z HTML&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;...&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>Do tej struktury należą między innymi: <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;link&gt;</code>, <code>&lt;script&gt;</code> oraz <code>&lt;body&gt;</code>.</p>
+    </section>
+    <section id="list-of-tags" class="section">
+      <h2>Wybrane znaczniki HTML — opis i zastosowanie</h2>
+      <p>Poniższa lista zbiera najczęściej używane elementy HTML. Opisy pokazują ich rolę, typowe zastosowanie i najważniejsze atrybuty.</p>
+      <ul>
+        <li>&lt;b&gt; — pogrubia tekst wizualnie, ale nie oznacza go jako szczególnie ważnego; do ważności lepszy jest &lt;strong&gt;.</li>
+        <li>&lt;strong&gt; — wskazuje treść istotną, dlatego ma znaczenie dla semantyki i czytników ekranu.</li>
+        <li>&lt;i&gt; / &lt;em&gt; — oba często wyglądają jak kursywa, ale &lt;em&gt; oznacza nacisk w zdaniu.</li>
+        <li>&lt;p&gt; — tworzy akapit tekstu i domyślnie oddziela go marginesami.</li>
+        <li>&lt;h1&gt;…&lt;h6&gt; — budują hierarchię nagłówków od najważniejszego do najmniej ważnego.</li>
+        <li>&lt;ul&gt; — lista bez numeracji, w której elementami są znaczniki &lt;li&gt;.</li>
+        <li>&lt;ol&gt; — lista uporządkowana, czyli taka, w której kolejność pozycji ma znaczenie.</li>
+        <li>&lt;li&gt; — pojedyncza pozycja listy używana wewnątrz &lt;ul&gt; albo &lt;ol&gt;.</li>
+        <li>&lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt; — zestaw do opisywania terminów: &lt;dt&gt; to nazwa, a &lt;dd&gt; jej objaśnienie.</li>
+        <li>&lt;a&gt; — odnośnik z atrybutami takimi jak href, target i rel; może prowadzić do strony, sekcji albo pliku.</li>
+        <li>&lt;nav&gt; — wydziela obszar przeznaczony na linki nawigacyjne.</li>
+        <li>&lt;header&gt;, &lt;footer&gt;, &lt;main&gt;, &lt;article&gt;, &lt;section&gt;, &lt;aside&gt; — porządkują strukturę treści i pomagają dostępności oraz SEO.</li>
+        <li>&lt;img&gt; — wstawia obraz; korzysta m.in. z src, alt, srcset, sizes, width i height; nie zawiera dzieci.</li>
+        <li>&lt;picture&gt; — pozwala podać różne źródła obrazu i dobrać grafikę do warunków ekranu.</li>
+        <li>&lt;figure&gt; i &lt;figcaption&gt; — łączą ilustrację, wykres albo kod z podpisem.</li>
+        <li>&lt;video&gt; / &lt;audio&gt; — osadzają multimedia; mogą mieć controls, autoplay, loop, muted i źródła w &lt;source&gt;.</li>
+        <li>&lt;table&gt;, &lt;thead&gt;, &lt;tbody&gt;, &lt;tfoot&gt;, &lt;tr&gt;, &lt;th&gt;, &lt;td&gt; — tworzą tabele; &lt;th&gt; opisuje nagłówki kolumn lub wierszy.</li>
+        <li>&lt;form&gt; — obejmuje pola formularza i określa sposób wysłania danych przez action oraz method.</li>
+        <li>&lt;label&gt; — opisuje kontrolkę i łączy się z nią przez for/id albo przez objęcie pola etykietą.</li>
+        <li>&lt;input&gt; — uniwersalne pole formularza z typami text, email, password, number, range, date, file, checkbox i radio.</li>
+        <li>&lt;select&gt;, &lt;option&gt; — tworzą listę wyboru, a &lt;optgroup&gt; pozwala podzielić opcje na grupy.</li>
+        <li>&lt;textarea&gt; — pole do wpisywania dłuższego tekstu w wielu liniach.</li>
+        <li>&lt;button&gt; — przycisk formularza lub zwykły przycisk akcji: submit, button albo reset.</li>
+        <li>&lt;details&gt; i &lt;summary&gt; — pozwalają rozwinąć i zwinąć treść bez pisania JavaScriptu.</li>
+        <li>&lt;progress&gt; i &lt;meter&gt; — pokazują postęp albo wartość w określonym zakresie.</li>
+        <li>&lt;canvas&gt; i &lt;svg&gt; — służą do grafiki; canvas rysuje piksele, a SVG opisuje wektory w DOM.</li>
+        <li>&lt;script&gt; — dołącza JavaScript; przy zewnętrznych plikach często używa się src, async albo defer.</li>
+        <li>&lt;link&gt; — podłącza zasoby, np. CSS lub ikonę strony, przez rel i href.</li>
+        <li>&lt;meta&gt; — przekazuje informacje w head, np. charset, viewport lub description.</li>
+        <li>&lt;style&gt; — pozwala wpisać CSS bezpośrednio w dokumencie, choć zwykle lepszy jest osobny plik.</li>
+        <li>&lt;iframe&gt; — osadza zewnętrzną zawartość; dla bezpieczeństwa i dostępności warto dodać sandbox oraz title.</li>
+        <li>&lt;time&gt; — oznacza datę lub godzinę, a atrybut datetime podaje wartość czytelną dla maszyn.</li>
+        <li>&lt;mark&gt;, &lt;cite&gt;, &lt;blockquote&gt;, &lt;address&gt; — opisują wyróżnienia, źródła, cytaty i dane kontaktowe.</li>
+      </ul>
+    </section>
+
+    <section id="global" class="section">
+      <h2>Atrybuty globalne</h2>
+      <p>Atrybuty globalne działają prawie na każdym elemencie HTML. Pomagają rozpoznawać elementy, nadawać style, sterować zachowaniem i poprawiać dostępność.</p>
+      <ul>
+        <li><code>id</code> — unikalna nazwa elementu, przydatna dla linków wewnętrznych, JavaScriptu i bardzo konkretnych stylów.</li>
+        <li><code>class</code> — oznaczenie grupy elementów, najczęściej używane do stylowania.</li>
+        <li><code>style</code> — wpisuje CSS bezpośrednio w elemencie; warto zostawiać to tylko na wyjątkowe sytuacje.</li>
+        <li><code>title</code> — dodatkowy tekst podpowiedzi po najechaniu kursorem.</li>
+        <li><code>data-*</code> — własne dane zapisane w HTML, np. <code>data-id</code> albo <code>data-status</code>, często używane przez skrypty.</li>
+        <li><code>hidden</code> — ukrywa element zarówno wizualnie, jak i w układzie strony.</li>
+        <li><code>tabindex</code> — wpływa na fokus klawiatury; <code>0</code> dodaje element do kolejności, a <code>-1</code> pozwala fokusować go tylko programowo.</li>
+        <li><code>aria-*</code> — zestaw atrybutów dostępności, np. <code>aria-label</code>, <code>aria-hidden</code>, <code>aria-expanded</code>, pomagający technologiom wspierającym.</li>
+      </ul>
+      <p>Przykłady:</p>
+      <pre><code>&lt;div id="top" class="lesson-header" title="Nagłówek lekcji"&gt;
+  &lt;h1&gt;Plan powtórki&lt;/h1&gt;
+&lt;/div&gt;
+
+&lt;button class="menu-button" aria-expanded="false" aria-label="Otwórz menu działów"&gt;Menu&lt;/button&gt;
+
+&lt;span data-topic-id="css-02" data-status="done"&gt;Temat zakończony&lt;/span&gt;
+
+&lt;section hidden&gt;Materiał dodatkowy&lt;/section&gt;
+
+&lt;a href="#summary" tabindex="0"&gt;Przejdź do podsumowania&lt;/a&gt;</code></pre>
+      <p><strong>W praktyce</strong>: <code>id</code> zostaw dla elementów, które muszą być jednoznaczne, a <code>class</code> stosuj do powtarzalnego stylowania. <code>data-*</code> przechowuje dodatkowe informacje, natomiast ARIA wspiera dostępność.</p>
+    </section>
+
+    <section class="section">
+      <h2>Wskazówki praktyczne</h2>
+      <ul>
+        <li>Dobieraj znaczniki semantycznie, bo ułatwia to odbiór strony i indeksowanie.</li>
+        <li>Dodawaj sensowny tekst alternatywny do obrazów przez <code>alt</code>.</li>
+        <li>W formularzach łącz pola z etykietami i korzystaj z walidacji.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Samouczek HTML | Egzamin INF.03 | Karol Zając | 2IA2</p>
+  </footer>
+</body>
+</html>

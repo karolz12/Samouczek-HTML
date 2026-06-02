@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dostępność | Samouczek INF03</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-accessibility">
+  <header class="page-header">
+    <div class="page-header-inner">
+      <a class="back-link" href="index.html">← Powrót do strony głównej</a>
+      <h1>Dostępność </h1>
+      <p>Zasady tworzenia stron, które są czytelne, wygodne i możliwe do obsłużenia dla różnych użytkowników.</p>
+    </div>
+  </header>
+  <main class="page-content">
+    <section class="section">
+      <h2>Dlaczego dostępność jest ważna?</h2>
+      <p>Dostępna strona nie wyklucza osób korzystających z klawiatury, czytników ekranu, powiększenia albo innych sposobów obsługi. Przy okazji taki kod zwykle jest bardziej uporządkowany i lepiej rozumiany przez wyszukiwarki.</p>
+    </section>
+
+    <section class="section">
+      <h2>Semantyczne elementy i struktura</h2>
+      <p>Gdy element pełni konkretną rolę, lepiej użyć znacznika semantycznego niż zwykłego <code>&lt;div&gt;</code>.</p>
+      <pre class="example"><code>&lt;header&gt;Nagłówek kursu&lt;/header&gt;
+&lt;nav&gt;Menu działów&lt;/nav&gt;
+&lt;main&gt;Treść lekcji&lt;/main&gt;
+&lt;footer&gt;Informacje końcowe&lt;/footer&gt;</code></pre>
+      <p>Dzięki temu technologie wspierające łatwiej rozpoznają nagłówek, nawigację, treść główną i stopkę.</p>
+    </section>
+
+    <section class="section">
+      <h2>Tekst alternatywny dla obrazów</h2>
+      <p>Obraz powinien mieć <code>alt</code>, jeśli przekazuje informację. Jeżeli grafika jest tylko ozdobą, zostawia się pusty tekst alternatywny.</p>
+      <pre class="example"><code>&lt;img src="fale.png" alt=""&gt;  &lt;!-- dekoracyjny obraz --&gt;
+&lt;img src="lew.jpg" alt="Lew leżący na jasnej skale"&gt;</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Formularze przyjazne dla wszystkich</h2>
+      <p>Etykiety trzeba łączyć z polami, bo wtedy formularz jest zrozumiały i łatwiejszy do obsługi bez myszy.</p>
+      <pre class="example"><code>&lt;label for="login"&gt;Nazwa użytkownika&lt;/label&gt;
+&lt;input id="login" type="text" name="login" required&gt;</code></pre>
+      <p>Przy większych formularzach <code>fieldset</code> i <code>legend</code> pomagają uporządkować powiązane pytania.</p>
+    </section>
+
+    <section class="section">
+      <h2>ARIA — kiedy semantyka nie wystarcza</h2>
+      <p>ARIA stosuje się wtedy, gdy sam HTML nie opisuje wystarczająco dobrze zachowania elementu:</p>
+      <ul>
+        <li><code>role="button"</code> — informuje, że element zachowuje się jak przycisk</li>
+        <li><code>aria-label="opis"</code> — dodaje nazwę widoczną dla technologii wspierających</li>
+        <li><code>aria-hidden="true"</code> — pomija element w odczycie czytnika</li>
+      </ul>
+      <pre class="example"><code>&lt;div role="button" tabindex="0" aria-label="Otwórz panel pomocy"&gt;?&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Nawigacja klawiaturą</h2>
+      <p>Każdy element interaktywny powinien być dostępny z klawiatury. Linki, przyciski i pola formularzy mają fokus domyślnie, więc zwykle nie trzeba ich poprawiać.</p>
+      <p><code>tabindex="0"</code> dodaje element do kolejności tabulacji, a <code>tabindex="-1"</code> usuwa go z tej kolejności, ale nadal pozwala ustawić fokus skryptem.</p>
+    </section>
+
+    <section class="section">
+      <h2>Kontrast i czytelność</h2>
+      <p>Tekst musi wyraźnie odcinać się od tła. Dla zwykłego tekstu przyjmuje się kontrast co najmniej 4.5:1, a dla dużego 3:1.</p>
+      <pre class="example"><code>body { color: #071d49; background: #f2f8ff; }
+.btn { background: #075fc5; color: #ffffff; }</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Widoczność fokusu</h2>
+      <p>Osoba używająca klawiatury powinna widzieć, gdzie aktualnie znajduje się fokus. Jeśli usuwasz domyślny styl, dodaj własne wyraźne oznaczenie.</p>
+      <pre class="example"><code>a:focus, button:focus {
+  outline: 3px solid #1d8cff;
+  outline-offset: 3px;
+}</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Skip linki i układ</h2>
+      <p>Link „przejdź do treści” pozwala ominąć powtarzającą się nawigację i od razu przejść do głównej części strony.</p>
+      <pre class="example"><code>&lt;a href="#lekcja" class="skip-link"&gt;Przejdź do lekcji&lt;/a&gt;</code></pre>
+    </section>
+
+    <section class="section">
+      <h2>Tablice dostępne</h2>
+      <p>W tabelach warto stosować <code>&lt;th&gt;</code> oraz <code>scope</code>, żeby czytnik ekranu poprawnie łączył dane z nagłówkami.</p>
+      <pre class="example"><code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope="col"&gt;Przedmiot&lt;/th&gt;&lt;th scope="col"&gt;Sala&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+&lt;/table&gt;</code></pre>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>Samouczek HTML | Egzamin INF.03 | Karol Zając | 2IA2</p>
+  </footer>
+</body>
+</html>
